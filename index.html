@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AMEX Autonomous Travel Concierge Agent</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <i class="fa-solid fa-compass brand-icon"></i>
+                <div class="brand-text">
+                    <span class="brand-title">AMERICAN EXPRESS</span>
+                    <span class="brand-subtitle">Proactive Concierge</span>
+                </div>
+            </div>
+            <nav class="nav-menu">
+                <button class="nav-item active" id="tab-simulator">
+                    <i class="fa-solid fa-gamepad"></i> Simulator Dashboard
+                </button>
+                <button class="nav-item" id="tab-presentation">
+                    <i class="fa-solid fa-file-powerpoint"></i> AMEX Pitch Deck
+                </button>
+                <button class="nav-item" id="tab-architecture">
+                    <i class="fa-solid fa-sitemap"></i> Agentic Architecture
+                </button>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <i class="fa-solid fa-circle-user avatar"></i>
+                    <div>
+                        <div class="profile-name">Centurion Agent v1.0</div>
+                        <div class="profile-status"><span class="pulse-dot"></span> Active Event Loop</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- TAB 1: SIMULATOR DASHBOARD -->
+            <section class="tab-content active" id="content-simulator">
+                <header class="content-header">
+                    <div>
+                        <h1>Travel Recovery Control Room</h1>
+                        <p class="subtitle">Select travel disruption scenarios to trigger autonomous recovery events.</p>
+                    </div>
+                    <div class="stats-badge">
+                        <span class="stat-label">Recovery SLA</span>
+                        <span class="stat-value"><i class="fa-solid fa-bolt"></i> &lt;15s</span>
+                    </div>
+                </header>
+
+                <div class="simulator-grid">
+                    <!-- Scenario Panel -->
+                    <div class="card glass shadow flex-column">
+                        <div class="card-header">
+                            <h2><i class="fa-solid fa-triangle-exclamation"></i> Disruption Triggers</h2>
+                        </div>
+                        <div class="card-body">
+                            <p class="description">Select a cardholder profile and push a live disruption event into the agent queue.</p>
+                            
+                            <div class="scenarios-container">
+                                <div class="scenario-btn-group active" data-scenario="platinum">
+                                    <div class="scenario-meta">
+                                        <span class="badge platinum-badge">US Platinum Card</span>
+                                        <strong>Sarah Jenkins (LAX &rarr; ORD)</strong>
+                                    </div>
+                                    <button class="btn btn-primary btn-block trigger-btn" id="trigger-cancel">
+                                        <i class="fa-solid fa-plane-slash"></i> Trigger Flight Cancellation
+                                    </button>
+                                    <div class="scenario-info">
+                                        <i class="fa-solid fa-circle-info"></i> Auto-rebooks flight, stacks Hilton Gold status, and auto-files $500 insurance.
+                                    </div>
+                                </div>
+
+                                <div class="scenario-btn-group" data-scenario="hilton">
+                                    <div class="scenario-meta">
+                                        <span class="badge gold-badge">Hilton Honors Aspire</span>
+                                        <strong>Rajesh Kumar (DEL &rarr; BOM &rarr; LHR)</strong>
+                                    </div>
+                                    <button class="btn btn-secondary btn-block trigger-btn" id="trigger-missed">
+                                        <i class="fa-solid fa-clock"></i> Trigger Missed Connection
+                                    </button>
+                                    <div class="scenario-info">
+                                        <i class="fa-solid fa-circle-info"></i> Re-evaluates transit times, books near-airport FHR Taj property, stacks Diamond rewards.
+                                    </div>
+                                </div>
+
+                                <div class="scenario-btn-group" data-scenario="delta">
+                                    <div class="scenario-meta">
+                                        <span class="badge blue-badge">Delta SkyMiles Reserve</span>
+                                        <strong>David Chen (JFK &rarr; SEA)</strong>
+                                    </div>
+                                    <button class="btn btn-dark btn-block trigger-btn" id="trigger-delay">
+                                        <i class="fa-solid fa-hourglass-half"></i> Trigger 4-Hour Gate Delay
+                                    </button>
+                                    <div class="scenario-info">
+                                        <i class="fa-solid fa-circle-info"></i> Directs to Centurion/Delta Sky Club, issues lounge pass, and applies $15 Uber credit.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Agent Console Panel -->
+                    <div class="card glass shadow flex-column console-card">
+                        <div class="card-header justify-between">
+                            <h2><i class="fa-solid fa-terminal"></i> Agent Execution Log</h2>
+                            <button class="btn btn-sm btn-outline-gold" id="clear-console">
+                                <i class="fa-solid fa-trash"></i> Clear Logs
+                            </button>
+                        </div>
+                        <div class="card-body console-body" id="agent-console">
+                            <div class="console-line system"><i class="fa-solid fa-info-circle"></i> System initialized. Monitoring Amadeus flight webhook streams.</div>
+                            <div class="console-line system"><i class="fa-solid fa-shield-halved"></i> AMEX Security Handshake: PNR database sync online.</div>
+                            <div class="console-line prompt">> Waiting for travel disruption events...</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: PITCH DECK -->
+            <section class="tab-content" id="content-presentation">
+                <header class="content-header">
+                    <div>
+                        <h1>AMEX Leadership Pitch Deck</h1>
+                        <p class="subtitle">Business case and product strategy for the Autonomous Travel Recovery Suite.</p>
+                    </div>
+                    <div class="slide-nav">
+                        <button class="btn btn-circle" id="prev-slide"><i class="fa-solid fa-arrow-left"></i></button>
+                        <span id="slide-indicator">Slide 1 of 8</span>
+                        <button class="btn btn-circle" id="next-slide"><i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                </header>
+
+                <div class="presentation-container">
+                    <div class="presentation-card glass" id="slide-viewer">
+                        <!-- Dynamic Slide Content Inserted Here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 3: SYSTEM ARCHITECTURE -->
+            <section class="tab-content" id="content-architecture">
+                <header class="content-header">
+                    <div>
+                        <h1>Agentic Architecture Blueprint</h1>
+                        <p class="subtitle">Detailed visual mapping of components, APIs, and rules engines.</p>
+                    </div>
+                </header>
+
+                <div class="architecture-grid">
+                    <div class="card glass flex-column">
+                        <div class="card-header">
+                            <h2><i class="fa-solid fa-server"></i> API Integrations</h2>
+                        </div>
+                        <div class="card-body">
+                            <ul class="arch-list">
+                                <li>
+                                    <div class="arch-item-title"><span class="badge blue-badge">Amadeus GDS API</span></div>
+                                    <div class="arch-item-desc">Queries alternative flight schedules, calculates seats, requests booking reservations, and holds tickets under flight policies.</div>
+                                </li>
+                                <li>
+                                    <div class="arch-item-title"><span class="badge gold-badge">AMEX Member DB</span></div>
+                                    <div class="arch-item-desc">Connects traveler PNR parameters to active AMEX card tiers (Centurion, Platinum, Gold) and automatically feeds loyalty accounts.</div>
+                                </li>
+                                <li>
+                                    <div class="arch-item-title"><span class="badge green-badge">AMEX Assurance API</span></div>
+                                    <div class="arch-item-desc">Auto-submits GDS delay evidence, processes direct statement credits (up to $500), bypassing claims paperwork.</div>
+                                </li>
+                                <li>
+                                    <div class="arch-item-title"><span class="badge black-badge">Partner APIs (Uber, Resy)</span></div>
+                                    <div class="arch-item-desc">Coordinates land transport during re-routes and links lounge meal vouchers to local airport restaurants.</div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="card glass flex-column justify-center items-center">
+                        <div class="card-header">
+                            <h2><i class="fa-solid fa-network-wired"></i> Agent Decision Workflow</h2>
+                        </div>
+                        <div class="card-body text-center">
+                            <div class="flowchart-box">
+                                <div class="flowchart-step active">1. GDS Disruption Ingestion</div>
+                                <div class="flowchart-arrow"><i class="fa-solid fa-arrow-down"></i></div>
+                                <div class="flowchart-step">2. Match PNR to AMEX profile</div>
+                                <div class="flowchart-arrow"><i class="fa-solid fa-arrow-down"></i></div>
+                                <div class="flowchart-step">3. Query alternatives & seat filters</div>
+                                <div class="flowchart-arrow"><i class="fa-solid fa-arrow-down"></i></div>
+                                <div class="flowchart-step">4. Stack loyalty benefits (FHR/Status)</div>
+                                <div class="flowchart-arrow"><i class="fa-solid fa-arrow-down"></i></div>
+                                <div class="flowchart-step">5. Auto-credit Insurance & ticket hold</div>
+                                <div class="flowchart-arrow"><i class="fa-solid fa-arrow-down"></i></div>
+                                <div class="flowchart-step">6. Dispatch push updates to App</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Right Sidebar: Mobile Device Emulator -->
+        <aside class="mobile-emulator">
+            <div class="emulator-header">
+                <h3><i class="fa-solid fa-mobile-screen-button"></i> Card Member App View</h3>
+            </div>
+            
+            <!-- Phone Container -->
+            <div class="phone-shell">
+                <div class="phone-camera"></div>
+                <div class="phone-screen">
+                    <!-- Status Bar -->
+                    <div class="phone-status-bar">
+                        <span class="phone-time" id="emulator-time">22:57</span>
+                        <div class="phone-status-icons">
+                            <i class="fa-solid fa-signal"></i>
+                            <i class="fa-solid fa-wifi"></i>
+                            <i class="fa-solid fa-battery-three-quarters"></i>
+                        </div>
+                    </div>
+
+                    <!-- Push Notification Banner (Hidden initially) -->
+                    <div class="phone-notification" id="push-notification">
+                        <div class="notif-header">
+                            <i class="fa-solid fa-compass notif-icon"></i>
+                            <span class="notif-title">AMEX Travel Concierge</span>
+                            <span class="notif-time">Just now</span>
+                        </div>
+                        <div class="notif-body" id="push-body">
+                            Flight cancellation detected. Tap to view your autonomous travel recovery plan.
+                        </div>
+                    </div>
+
+                    <!-- Screen 1: Amex Home Screen (Initial state) -->
+                    <div class="screen-view active" id="screen-home">
+                        <div class="amex-app-header">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/American_Express_logo_%282018%29.svg" alt="AMEX" class="amex-app-logo">
+                            <i class="fa-solid fa-bell notification-bell"></i>
+                        </div>
+
+                        <!-- Card Mockup -->
+                        <div class="amex-credit-card platinum-card-gradient" id="member-card-art">
+                            <div class="card-logo-row">
+                                <span class="card-network-label">platinum</span>
+                                <i class="fa-solid fa-microchip card-chip"></i>
+                            </div>
+                            <div class="card-number">•••• •••• •••• 1007</div>
+                            <div class="card-holder-row">
+                                <span class="card-holder-name" id="member-name">SARAH JENKINS</span>
+                                <span class="card-valid-date">12/29</span>
+                            </div>
+                        </div>
+
+                        <!-- Main App Scroll Area -->
+                        <div class="app-scroll-content">
+                            <!-- Trip Details -->
+                            <div class="card-member-trip-card">
+                                <div class="trip-card-header">
+                                    <span>UPCOMING TRIP</span>
+                                    <span class="trip-date" id="trip-date-label">Jul 22, 2026</span>
+                                </div>
+                                <div class="trip-route">
+                                    <div class="airport-code" id="trip-origin">LAX</div>
+                                    <div class="flight-path-line"><i class="fa-solid fa-plane"></i></div>
+                                    <div class="airport-code" id="trip-destination">ORD</div>
+                                </div>
+                                <div class="trip-details-row">
+                                    <div>
+                                        <span class="label">Flight</span>
+                                        <span class="value" id="trip-flight-no">DL 1245</span>
+                                    </div>
+                                    <div>
+                                        <span class="label">Status</span>
+                                        <span class="value status-green" id="trip-status">On Time</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Benefits Summary Quick view -->
+                            <div class="app-section-title">Eligible Benefits</div>
+                            <div class="benefits-scroller">
+                                <div class="benefit-tag"><i class="fa-solid fa-couch"></i> Lounge Collection</div>
+                                <div class="benefit-tag"><i class="fa-solid fa-hotel"></i> Marriott Gold</div>
+                                <div class="benefit-tag"><i class="fa-solid fa-car"></i> Hertz Five Star</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Screen 2: Recovery Dashboard (Disruption detail) -->
+                    <div class="screen-view" id="screen-recovery">
+                        <div class="amex-app-header-back">
+                            <button class="back-btn" id="recovery-back-btn"><i class="fa-solid fa-arrow-left"></i> Home</button>
+                            <span class="header-title">Travel Recovery</span>
+                        </div>
+
+                        <div class="app-scroll-content p-15">
+                            <!-- Alert banner -->
+                            <div class="alert-strip">
+                                <i class="fa-solid fa-triangle-exclamation"></i> Flight DL 1245 is CANCELLED.
+                            </div>
+
+                            <!-- Auto-rebooked flight info -->
+                            <div class="rebook-card">
+                                <div class="section-badge">AUTONOMOUSLY REBOOKED</div>
+                                <h4>New Flight Secured</h4>
+                                <div class="flight-compare">
+                                    <div class="old-flight text-muted">
+                                        <span class="flight-badge cancelled">DL 1245</span>
+                                        <span>LAX &rarr; ORD (Cancelled)</span>
+                                    </div>
+                                    <div class="flight-arrow-down"><i class="fa-solid fa-arrow-down-long"></i></div>
+                                    <div class="new-flight">
+                                        <span class="flight-badge rebooked">AA 452</span>
+                                        <strong id="recovery-new-flight">AA 452 (Seat 12C)</strong>
+                                        <span class="flight-time-sub">Departs: 6:30 PM (No additional charge)</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Hotel Extension info -->
+                            <div class="hotel-extension-card" id="recovery-hotel-card">
+                                <div class="section-badge">ACCOMMODATION ARRANGE</div>
+                                <h4>Hotel Stay Extended</h4>
+                                <div class="hotel-details">
+                                    <i class="fa-solid fa-hotel"></i>
+                                    <div>
+                                        <strong id="recovery-hotel-name">Ritz-Carlton Chicago (FHR)</strong>
+                                        <p class="hotel-sub" id="recovery-hotel-desc">Extended +1 night. Early check-in + 4 PM checkout applied via Marriott Bonvoy Elite status.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Insurance Claim Status -->
+                            <div class="insurance-claim-card" id="recovery-insurance-card">
+                                <div class="claim-details">
+                                    <div class="claim-left">
+                                        <i class="fa-solid fa-circle-dollar-to-slot text-gold"></i>
+                                        <div>
+                                            <strong>$500 Statement Credit</strong>
+                                            <p class="claim-sub">Zero-Touch Insurance Claim Filed Automatically</p>
+                                        </div>
+                                    </div>
+                                    <span class="claim-status-badge">Approved</span>
+                                </div>
+                            </div>
+
+                            <!-- Lounge Pass Widget -->
+                            <div class="lounge-widget-card" id="recovery-lounge-card">
+                                <div class="section-badge">GATE ASSIST</div>
+                                <h4>Nearest Lounge Access</h4>
+                                <div class="lounge-details">
+                                    <div class="lounge-info">
+                                        <strong>Amex Centurion Lounge</strong>
+                                        <p class="lounge-sub">Terminal 4 (3 min walk from Gate B12)</p>
+                                    </div>
+                                    <i class="fa-solid fa-qrcode lounge-qr" id="lounge-qr-btn"></i>
+                                </div>
+                            </div>
+
+                            <!-- Action button -->
+                            <div class="recovery-actions">
+                                <button class="btn btn-primary btn-block" id="btn-accept-rebook">Accept Flight AA 452</button>
+                                <button class="btn btn-dark btn-block" id="btn-chat-concierge"><i class="fa-solid fa-comments"></i> Chat with AI Assistant</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Screen 3: Chat Screen (Concierge Agent Chat) -->
+                    <div class="screen-view" id="screen-chat">
+                        <div class="amex-app-header-back">
+                            <button class="back-btn" id="chat-back-btn"><i class="fa-solid fa-arrow-left"></i> Recovery</button>
+                            <span class="header-title">AMEX Travel Assistant</span>
+                        </div>
+
+                        <!-- Chat Area -->
+                        <div class="chat-container" id="chat-messages">
+                            <!-- Messages appended dynamically -->
+                            <div class="chat-msg agent">
+                                <div class="msg-bubble">
+                                    Hi Sarah, I am your AMEX Concierge. I've automatically rebooked you on American Airlines flight AA 452. Would you like to confirm this option or search for alternative times?
+                                </div>
+                                <span class="msg-time">22:58</span>
+                            </div>
+                        </div>
+
+                        <!-- Chat Options (Suggestions) -->
+                        <div class="chat-options-suggestions" id="chat-suggestions">
+                            <button class="suggestion-tag" id="suggest-confirm">Confirm AA 452</button>
+                            <button class="suggestion-tag" id="suggest-later">Search flights tomorrow</button>
+                            <button class="suggestion-tag" id="suggest-agent">Talk to human</button>
+                        </div>
+
+                        <!-- Input Bar -->
+                        <div class="chat-input-bar">
+                            <input type="text" placeholder="Type a message..." id="chat-input" disabled>
+                            <button class="send-msg-btn" disabled><i class="fa-solid fa-paper-plane"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- QR Code Modal (for fun and high-fidelity feel) -->
+    <div class="modal" id="qr-modal">
+        <div class="modal-content glass text-center">
+            <h3>Your Amex Centurion Lounge Pass</h3>
+            <p class="subtitle">Present this barcode at the check-in counter.</p>
+            <div class="barcode-container">
+                <i class="fa-solid fa-barcode barcode-large"></i>
+            </div>
+            <div class="lounge-details-meta">
+                <strong>Sarah Jenkins</strong>
+                <p>Cardholder Type: US Platinum Card</p>
+                <p>Lounge: Centurion Lounge LAX (Terminal 4)</p>
+            </div>
+            <button class="btn btn-outline-gold" id="close-modal">Close</button>
+        </div>
+    </div>
+
+    <!-- Custom JS -->
+    <script src="app.js"></script>
+</body>
+</html>
